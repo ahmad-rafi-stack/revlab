@@ -1,4 +1,7 @@
 import { useState, type Dispatch, type FormEvent } from 'react';
+import { FreezeLogList } from './FreezeLogList';
+import { HintSection } from './HintSection';
+import { SavedAddressesList } from './SavedAddressesList';
 import { formatAddress, parseScanInput } from './memoryUtils';
 import type { MemoryLabAction, MemoryLabState } from './types';
 
@@ -243,6 +246,10 @@ export function ScannerPanel({ state, dispatch }: ScannerPanelProps) {
           </table>
         </div>
       </div>
+
+      <SavedAddressesList state={state} dispatch={dispatch} />
+      <FreezeLogList logs={state.logs} />
+      <HintSection />
     </section>
   );
 }

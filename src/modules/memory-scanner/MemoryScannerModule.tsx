@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { GamePanel } from './GamePanel';
+import { MissionBox } from './MissionBox';
 import { ScannerPanel } from './ScannerPanel';
 import { createMemoryLayout, generateNoiseUpdates } from './memoryUtils';
 import { createInitialState, memoryLabReducer } from './reducer';
@@ -32,6 +33,9 @@ export function MemoryScannerModule() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-3 py-4 sm:px-6">
+      {/* Top Mission Box */}
+      <MissionBox missions={state.missions} />
+
       {/* Mobile Tab Switcher — preserves state because both panels stay mounted */}
       <div
         role="tablist"
