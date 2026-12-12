@@ -117,7 +117,7 @@ function SavedAddressRow({
             <button
               type="button"
               onClick={openEditor}
-              className="min-h-9 rounded-sm border border-[#334968] bg-[#18263b] px-2.5 py-1 text-xs font-medium text-[var(--text-main)] hover:bg-[#213450]"
+              className="min-h-11 sm:min-h-9 rounded-sm border border-[#334968] bg-[#18263b] px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-[var(--text-main)] hover:bg-[#213450]"
             >
               Edit Value
             </button>
@@ -127,7 +127,7 @@ function SavedAddressRow({
             type="button"
             aria-pressed={entry.frozen}
             onClick={() => dispatch({ type: 'TOGGLE_FREEZE', index: entry.index })}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-sm border px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-medium transition-colors ${
               entry.frozen
                 ? 'border-[var(--color-freeze)] bg-[color-mix(in_srgb,var(--color-freeze)_20%,#111e30)] text-[var(--color-freeze)]'
                 : 'border-[#334968] bg-[#162234] text-[#b9c8dc] hover:bg-[#1e2f47]'
@@ -143,7 +143,7 @@ function SavedAddressRow({
             onClick={() =>
               dispatch({ type: 'REMOVE_SAVED_ADDRESS', index: entry.index })
             }
-            className="min-h-9 rounded-sm border border-[#2c3b52] bg-[#131d2c] px-2 py-1 text-xs text-[#8ea2bf] hover:border-[var(--color-danger)] hover:text-[var(--color-danger)]"
+            className="min-h-11 sm:min-h-9 rounded-sm border border-[#2c3b52] bg-[#131d2c] px-2.5 py-1.5 sm:px-2 sm:py-1 text-xs text-[#8ea2bf] hover:border-[var(--color-danger)] hover:text-[var(--color-danger)]"
           >
             Hapus
           </button>
@@ -172,11 +172,11 @@ function SavedAddressRow({
                 setEditDraft(e.target.value);
                 if (editError) setEditError(null);
               }}
-              className="min-h-9 w-36 flex-1 rounded-sm border border-[#3a5275] bg-[#0a111c] px-2.5 py-1 font-mono text-xs text-[var(--text-main)] focus:border-[var(--color-changed)] focus:outline-none sm:flex-none"
+              className="min-h-11 sm:min-h-9 w-36 flex-1 rounded-sm border border-[#3a5275] bg-[#0a111c] px-2.5 py-1 font-mono text-xs text-[var(--text-main)] focus:border-[var(--color-changed)] focus:outline-none sm:flex-none"
             />
             <button
               type="submit"
-              className="min-h-9 rounded-sm border border-[color-mix(in_srgb,var(--color-changed)_60%,transparent)] bg-[color-mix(in_srgb,var(--color-changed)_18%,#162234)] px-3 py-1 text-xs font-semibold text-[var(--color-changed)] hover:bg-[color-mix(in_srgb,var(--color-changed)_28%,#162234)]"
+              className="min-h-11 sm:min-h-9 rounded-sm border border-[color-mix(in_srgb,var(--color-changed)_60%,transparent)] bg-[color-mix(in_srgb,var(--color-changed)_18%,#162234)] px-3 py-1 text-xs font-semibold text-[var(--color-changed)] hover:bg-[color-mix(in_srgb,var(--color-changed)_28%,#162234)]"
             >
               Simpan
             </button>
@@ -186,7 +186,7 @@ function SavedAddressRow({
                 setIsEditing(false);
                 setEditError(null);
               }}
-              className="min-h-9 rounded-sm border border-[#2c3b52] bg-[#152031] px-2.5 py-1 text-xs text-[#9eb2ce] hover:bg-[#1c2b42]"
+              className="min-h-11 sm:min-h-9 rounded-sm border border-[#2c3b52] bg-[#152031] px-2.5 py-1 text-xs text-[#9eb2ce] hover:bg-[#1c2b42]"
             >
               Batal
             </button>

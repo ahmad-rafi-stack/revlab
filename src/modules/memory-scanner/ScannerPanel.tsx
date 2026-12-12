@@ -46,7 +46,7 @@ export function ScannerPanel({ state, dispatch }: ScannerPanelProps) {
   return (
     <section
       aria-label="Memory Scanner"
-      className="flex flex-col rounded-sm border border-[#2a3a54] bg-[var(--bg-surface)]"
+      className="flex min-w-0 flex-col rounded-sm border border-[#2a3a54] bg-[var(--bg-surface)]"
     >
       {/* Debugger Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a3a54] bg-[#121c2b] px-4 py-2.5">
@@ -156,13 +156,13 @@ export function ScannerPanel({ state, dispatch }: ScannerPanelProps) {
         </div>
 
         <div className="max-h-72 overflow-y-auto rounded-sm border border-[#28374f] bg-[#0e1624]">
-          <table className="w-full table-fixed border-collapse text-left text-xs">
+          <table className="w-full table-fixed border-collapse text-left text-[11px] sm:text-xs">
             <thead className="sticky top-0 z-10 border-b border-[#28374f] bg-[#131e2f] text-[#9ab0cc]">
               <tr>
-                <th className="w-[38%] px-2.5 py-2 font-medium">Alamat</th>
-                <th className="w-[26%] px-2.5 py-2 font-medium">Sekarang</th>
-                <th className="w-[24%] px-2.5 py-2 font-medium">Sebelumnya</th>
-                <th className="w-[12%] px-2 py-2 text-right font-medium">Simpan</th>
+                <th className="w-[34%] px-2 py-2 font-medium sm:px-2.5">Alamat</th>
+                <th className="w-[24%] px-1.5 py-2 font-medium sm:px-2.5">Sekarang</th>
+                <th className="w-[24%] px-1.5 py-2 font-medium sm:px-2.5">Sebelumnya</th>
+                <th className="w-[18%] px-2 py-2 text-right font-medium">Simpan</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1e2c42]">
@@ -229,7 +229,7 @@ export function ScannerPanel({ state, dispatch }: ScannerPanelProps) {
                           }}
                           disabled={isSaved}
                           aria-label={`Simpan alamat ${formatAddress(item.index)}`}
-                          className={`rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${
+                          className={`min-h-9 min-w-9 sm:min-h-7 sm:min-w-7 rounded-sm px-2 py-1 sm:px-1.5 sm:py-0.5 text-[11px] font-medium ${
                             isSaved
                               ? 'text-[#6c82a0]'
                               : 'border border-[#334b6d] bg-[#1b2c44] text-[var(--text-main)] hover:bg-[#243957]'

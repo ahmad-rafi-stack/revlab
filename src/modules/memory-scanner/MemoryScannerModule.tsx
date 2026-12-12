@@ -72,11 +72,11 @@ export function MemoryScannerModule() {
 
       {/* Desktop 2-Column Workspace */}
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(340px,430px)_1fr]">
-        <div className={mobileTab === 'game' ? 'block' : 'hidden lg:block'}>
+        <div className={`min-w-0 ${mobileTab === 'game' ? 'block' : 'hidden lg:block'}`}>
           <GamePanel state={state} dispatch={dispatch} onRestart={handleRestart} />
         </div>
 
-        <div className={mobileTab === 'scanner' ? 'block' : 'hidden lg:block'}>
+        <div className={`min-w-0 ${mobileTab === 'scanner' ? 'block' : 'hidden lg:block'}`}>
           <ScannerPanel state={state} dispatch={dispatch} />
         </div>
       </div>

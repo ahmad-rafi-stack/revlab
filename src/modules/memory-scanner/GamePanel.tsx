@@ -46,7 +46,7 @@ export function GamePanel({ state, dispatch, onRestart }: GamePanelProps) {
           </p>
         </div>
         <span
-          className={`rounded px-2 py-0.5 text-xs font-medium ${
+          className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium ${
             gameOver
               ? 'bg-[color-mix(in_srgb,var(--color-danger)_22%,transparent)] text-[var(--color-danger)]'
               : 'bg-[#213148] text-[#b8cae0]'
