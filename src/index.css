@@ -1,13 +1,99 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #0f1724;
+  --bg-surface: #172233;
+  --text-main: #e4ebf5;
+  --color-changed: #e09f3e;
+  --color-freeze: #38a3d1;
+  --color-danger: #d9534f;
+}
+
 @layer base {
   body {
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #09090b;
-    color: #f4f4f5;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    overflow-x: hidden;
   }
 
-  code, pre, .font-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  .font-mono,
+  code,
+  pre {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+@keyframes flashChanged {
+  0% {
+    background-color: color-mix(in srgb, var(--color-changed) 34%, transparent);
+    color: var(--color-changed);
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes flashFreeze {
+  0% {
+    background-color: color-mix(in srgb, var(--color-freeze) 38%, transparent);
+    color: var(--color-freeze);
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes heroHit {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes heroHeal {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.anim-value-changed {
+  animation: flashChanged 750ms ease-out;
+}
+
+.anim-freeze-rewrite {
+  animation: flashFreeze 850ms ease-out;
+}
+
+.anim-hero-hit {
+  animation: heroHit 320ms ease-in-out;
+}
+
+.anim-hero-heal {
+  animation: heroHeal 360ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-value-changed,
+  .anim-freeze-rewrite,
+  .anim-hero-hit,
+  .anim-hero-heal {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
