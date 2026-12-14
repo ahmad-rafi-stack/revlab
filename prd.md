@@ -127,3 +127,46 @@ Tema bertahan hidup sederhana.
 
 ### Di Luar Scope Fase 1
 Tipe data lain (*float*, dll.), *unknown initial value scan*, penyimpanan progres, dan suara.
+
+---
+
+## 8. Spesifikasi Fase 2: Latihan Pointer
+
+### A. Modul & Navigasi
+* Modul baru di `src/modules/pointer-lab/`.
+* Menu **"2. Pointer"** pada navigasi atas menjadi aktif. Perilaku dan tes Fase 1 tidak berubah.
+* Memanfaatkan ulang utilitas/komponen yang relevan tanpa menambah *dependency* baru.
+
+### B. Simulasi RAM & Struktur Blok
+* 80 alamat berukuran 4 byte (`0x004A1F00` sampai `0x004A203C`), sama seperti Fase 1.
+* Data pemain disimpan sebagai **satu blok berurutan**:
+  * `Coins`: offset `+0x0` (awal `100`)
+  * `HP`: offset `+0x4` (awal `100`)
+  * `Gems`: offset `+0x8` (awal `5`)
+* Alamat `0x004A1F00` (indeks 0) adalah **Base Pointer** yang menyimpan alamat awal blok pemain. Base pointer **tidak bisa diedit atau di-*freeze***.
+* Terdapat **2 pointer basi** (*stale pointers*) yang awalnya juga berisi alamat blok pemain, tetapi **tidak ikut berubah** saat *Restart*.
+* Timer *noise* tidak boleh mengubah blok pemain, base pointer, maupun pointer basi.
+
+### C. Alur Pointer Scanner & Entri Pointer
+* Pengguna mencari alamat `Coins` lewat *First Scan* / *Next Scan* seperti Fase 1.
+* Fitur **Cari Pointer** (input heksadesimal) mencari alamat di RAM yang nilainya sama dengan alamat target.
+* Pengguna membuat **Entri Pointer** (`base + offset`) yang menampilkan alamat hasil (*resolved address*) dan nilai *real-time*-nya.
+* **Edit Value** dan **Freeze** pada entri pointer mengikuti alamat hasil dari pointer tersebut.
+
+### D. Restart Game (Fase 2)
+* Nilai game kembali ke awal (`Coins = 100`, `HP = 100`, `Gems = 5`) dan **blok data WAJIB berpindah** ke alamat baru.
+* Base pointer (`0x004A1F00`) diperbarui ke alamat blok baru; 2 pointer basi tetap menunjuk alamat lama.
+* **Entri pointer dan alamat biasa tetap tersimpan** (sehingga terlihat alamat biasa dan pointer basi menjadi basi, sementara entri pointer asli tetap sinkron).
+* Hasil scan nilai dan hasil Cari Pointer dikosongkan.
+
+### E. Visualisasi, Misi, & Hint
+* **Visualisasi Panah:** Menampilkan panah dari base pointer ke blok data yang berpindah saat *Restart* (menghormati `prefers-reduced-motion`).
+* **Misi 1:** Buat entri pointer `HP` dari base pointer asli (`0x004A1F00` + `0x4`), lalu aktifkan *Freeze*.
+* **Misi 2:** Tekan *Restart*, lalu tekan `Kena Serangan`, dan pastikan `HP` tidak turun lewat entri pointer tersebut.
+* **Hint Singkat:** Menjelaskan apa itu *pointer*, *offset*, dan mengapa *pointer basi* gagal setelah *Restart*.
+
+### F. Tes Wajib Fase 2
+* Blok pemain berpindah alamat saat *Restart*.
+* Base pointer (`0x004A1F00`) ikut diperbarui, sedangkan 2 pointer basi tidak berubah.
+* *Freeze* lewat entri pointer tetap berjalan setelah *Restart*.
+* Syarat Misi 1 dan Misi 2 terpenuhi hanya dengan kondisi yang benar.
