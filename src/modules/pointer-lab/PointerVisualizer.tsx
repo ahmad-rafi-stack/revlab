@@ -76,7 +76,7 @@ export function PointerVisualizer({ state }: PointerVisualizerProps) {
 
           {/* Label on arc */}
           <text
-            x={midX}
+            x={Math.max(46, Math.min(314, midX))}
             y={arcY + 12}
             textAnchor="middle"
             fill="#9cb5d4"

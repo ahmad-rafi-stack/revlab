@@ -268,7 +268,7 @@ export function PointerScannerPanel({ state, dispatch }: PointerScannerPanelProp
                                 setPtrError(null);
                               }}
                               title="Isi alamat ini ke Cari Pointer"
-                              className="min-h-8 rounded-sm border border-[#2f496b] bg-[#16273d] px-1.5 py-0.5 text-[11px] text-[var(--color-freeze)] hover:bg-[#1f3654]"
+                              className="min-h-9 sm:min-h-8 rounded-sm border border-[#2f496b] bg-[#16273d] px-2 py-1 sm:px-1.5 sm:py-0.5 text-[11px] text-[var(--color-freeze)] hover:bg-[#1f3654]"
                             >
                               Ptr
                             </button>
@@ -278,7 +278,7 @@ export function PointerScannerPanel({ state, dispatch }: PointerScannerPanelProp
                               onClick={() =>
                                 dispatch({ type: 'ADD_SAVED_ADDRESS', index: item.index })
                               }
-                              className="min-h-8 rounded-sm border border-[#334b6d] bg-[#1b2c44] px-1.5 py-0.5 text-[11px] text-[var(--text-main)] hover:bg-[#243957] disabled:opacity-40"
+                              className="min-h-9 sm:min-h-8 rounded-sm border border-[#334b6d] bg-[#1b2c44] px-2 py-1 sm:px-1.5 sm:py-0.5 text-[11px] text-[var(--text-main)] hover:bg-[#243957] disabled:opacity-40"
                             >
                               {isSaved ? 'Ada' : '+'}
                             </button>
@@ -394,7 +394,7 @@ export function PointerScannerPanel({ state, dispatch }: PointerScannerPanelProp
                               setNewPtrBase(ptrAddr);
                               setNewPtrError(null);
                             }}
-                            className="min-h-8 rounded-sm border border-[#334b6d] bg-[#1b2c44] px-2 py-0.5 text-[11px] font-medium text-[var(--text-main)] hover:bg-[#243957]"
+                            className="min-h-9 sm:min-h-8 rounded-sm border border-[#334b6d] bg-[#1b2c44] px-2.5 py-1 sm:px-2 sm:py-0.5 text-[11px] font-medium text-[var(--text-main)] hover:bg-[#243957]"
                           >
                             Pilih Base
                           </button>

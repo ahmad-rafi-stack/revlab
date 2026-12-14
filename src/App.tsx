@@ -41,7 +41,7 @@ export function App() {
                   type="button"
                   aria-current={activeModule === mod.id ? 'page' : undefined}
                   onClick={() => setActiveModule(mod.id)}
-                  className={`min-h-9 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`min-h-10 sm:min-h-9 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors ${
                     activeModule === mod.id
                       ? 'border-[#3a547a] bg-[#1f314a] text-[var(--text-main)]'
                       : 'border-[#25344c] bg-[#141f2f] text-[#9eb2ce] hover:border-[#354c6e] hover:text-[var(--text-main)]'
